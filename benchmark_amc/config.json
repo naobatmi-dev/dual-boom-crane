@@ -1,0 +1,30 @@
+{
+  "g": 9.8,
+  "s": 1.46,
+  "l": 0.4,
+  "L": 0.62,
+  "M": 0.5,
+  "m": 0.5,
+  "w": 0.22,
+  "d": 0.06,
+  "initial_pitch_deg": 20,
+  "knot_interval_s": 2,
+  "sample_dt_s": 0.005,
+  "fine_dt_s": 0.0025,
+  "torque_window_s": 0.5,
+  "random_amplitude_deg": 3,
+  "diagnostic_seeds": [417, 701, 1337],
+  "independent_seeds": [6203, 8101, 19709],
+  "max_error": {
+    "angle": 0.00262,
+    "angle_rate": 0.00873,
+    "angle_accel": 0.0873,
+    "pos": 0.001,
+    "vel": 0.003,
+    "acc": 0.03,
+    "hook": 0.001,
+    "attitude": 0.00262,
+    "tension": 0.1,
+    "length": 0.00005
+  }
+}

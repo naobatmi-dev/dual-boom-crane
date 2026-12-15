@@ -1,0 +1,85 @@
+<mujoco model="Dual Crane - Case 2">
+  <!-- Geometry: +config/PaperScenarioLoader.m and +kinematics/ForwardKinematics.m. -->
+  <!-- Masses, cross sections and actuator gains are illustrative. Tendons pull only. Use view_dual_crane.py for slack rendering and gated cable damping. -->
+  <!-- Control sliders are offsets from Cstart, in degrees for joints and metres for cables. -->
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="0.002" integrator="implicitfast" />
+  <statistic center="20 20 8" extent="52" />
+  <visual>
+    <global azimuth="125" elevation="-24" />
+    <map zfar="8" shadowclip="1.7" />
+    <quality shadowsize="4096" />
+    <headlight ambient="0.32 0.32 0.34" diffuse="0.48 0.48 0.48" />
+  </visual>
+  <asset>
+    <texture name="sky" type="skybox" builtin="gradient" rgb1="0.35 0.51 0.67" rgb2="0.79 0.84 0.89" width="128" height="512" />
+    <texture name="yard_grid" type="2d" builtin="checker" rgb1="0.31 0.35 0.39" rgb2="0.26 0.30 0.34" mark="edge" markrgb="0.43 0.47 0.51" width="128" height="128" />
+    <material name="yard_material" texture="yard_grid" texrepeat="1 1" texuniform="true" reflectance="0" />
+    <material name="foundation" rgba="0.14 0.18 0.23 1" />
+    <material name="obstacle" rgba="0.69 0.36 0.18 1" />
+    <material name="beam_metal" rgba="0.78 0.86 0.93 1" shininess="0.35" />
+  </asset>
+  <worldbody>
+    <light name="sun" pos="10 4 34" dir="0.25 0.35 -1" directional="true" />
+    <geom name="ground" type="plane" size="0 0 1" material="yard_material" />
+    <camera name="overview" pos="56 -53 42" xyaxes="0.896870870578 0.44229248412 -0 -0.170478952749 0.345693431964 0.922731259775" fovy="33" />
+    <geom name="obstacle_1" type="box" pos="20 16.5 2.5" size="7.5 1.5 2.5" material="obstacle" />
+    <geom name="obstacle_2" type="box" pos="20 21 4.5" size="2.5 1 4.5" material="obstacle" />
+    <geom name="obstacle_3" type="box" pos="20 25 3" size="7.5 1 3" material="obstacle" />
+    <geom name="c1_foundation" type="box" pos="5 20 0.22" size="4 1 0.22" material="foundation" contype="0" conaffinity="0" />
+    <body name="c1_superstructure" pos="5 20 0" axisangle="0 0 1 -0.64350289521">
+      <joint name="c1_slew" type="hinge" axis="0 0 1" ref="-0.64350289521" range="-3.14159265359 3.14159265359" damping="20000" armature="4000" />
+      <geom name="c1_counterweight" type="box" pos="0 -0.85 0.43" size="0.78 0.85 0.4" mass="1800" material="foundation" contype="0" conaffinity="0" />
+      <geom name="c1_hub" type="cylinder" pos="0 0 0.18" size="0.65 0.23" mass="180" rgba="0.98 0.69 0.13 1" contype="0" conaffinity="0" />
+      <body name="c1_boom" axisangle="1 0 0 0.895702972123">
+        <joint name="c1_luff" type="hinge" axis="1 0 0" ref="0.895702972123" range="0 1.3962634016" damping="30000" armature="4000" />
+        <geom name="c1_boom_section" type="box" pos="0 10.5 0" size="0.25 9.5 0.2" mass="1300" rgba="0.98 0.69 0.13 1" />
+        <geom name="c1_boom_root" type="box" pos="0 0.6 0" size="0.34 0.62 0.29" mass="180" rgba="0.98 0.69 0.13 1" contype="0" conaffinity="0" />
+        <geom name="c1_sheave" type="sphere" pos="0 20 0" size="0.28" mass="25" material="foundation" contype="0" conaffinity="0" />
+        <site name="c1_tip" pos="0 20 0" size="0.12" rgba="0.98 0.69 0.13 1" />
+      </body>
+    </body>
+    <geom name="c2_foundation" type="box" pos="35 20 0.22" size="4 1 0.22" material="foundation" contype="0" conaffinity="0" />
+    <body name="c2_superstructure" pos="35 20 0" axisangle="0 0 1 0.64350289521">
+      <joint name="c2_slew" type="hinge" axis="0 0 1" ref="0.64350289521" range="-3.14159265359 3.14159265359" damping="20000" armature="4000" />
+      <geom name="c2_counterweight" type="box" pos="0 -0.85 0.43" size="0.78 0.85 0.4" mass="1800" material="foundation" contype="0" conaffinity="0" />
+      <geom name="c2_hub" type="cylinder" pos="0 0 0.18" size="0.65 0.23" mass="180" rgba="0.13 0.65 0.82 1" contype="0" conaffinity="0" />
+      <body name="c2_boom" axisangle="1 0 0 0.895702972123">
+        <joint name="c2_luff" type="hinge" axis="1 0 0" ref="0.895702972123" range="0 1.3962634016" damping="30000" armature="4000" />
+        <geom name="c2_boom_section" type="box" pos="0 10.5 0" size="0.25 9.5 0.2" mass="1300" rgba="0.13 0.65 0.82 1" />
+        <geom name="c2_boom_root" type="box" pos="0 0.6 0" size="0.34 0.62 0.29" mass="180" rgba="0.13 0.65 0.82 1" contype="0" conaffinity="0" />
+        <geom name="c2_sheave" type="sphere" pos="0 20 0" size="0.28" mass="25" material="foundation" contype="0" conaffinity="0" />
+        <site name="c2_tip" pos="0 20 0" size="0.12" rgba="0.13 0.65 0.82 1" />
+      </body>
+    </body>
+    <body name="suspended_beam" pos="20 29.9995097488 0.0529722166477">
+      <joint name="beam_floating" type="free" damping="30" />
+      <geom name="beam" type="box" size="7.5 0.22 0.045" mass="1200" material="beam_metal" />
+      <site name="c1_beam_end" pos="-7.5 0 0" size="0.13" rgba="0.91 0.33 0.16 1" />
+      <site name="c2_beam_end" pos="7.5 0 0" size="0.13" rgba="0.91 0.33 0.16 1" />
+    </body>
+  </worldbody>
+  <tendon>
+    <spatial name="c1_cable" width="0.035" rgba="0.92 0.93 0.95 1">
+      <site site="c1_tip" />
+      <site site="c1_beam_end" />
+    </spatial>
+    <spatial name="c2_cable" width="0.035" rgba="0.92 0.93 0.95 1">
+      <site site="c2_tip" />
+      <site site="c2_beam_end" />
+    </spatial>
+  </tendon>
+  <actuator>
+    <general name="theta1" joint="c1_slew" ctrllimited="true" ctrlrange="-143.13 216.87" forcelimited="true" forcerange="-2000000 2000000" gainprm="174532.925199" biastype="affine" biasprm="-6435028.9521 -10000000 -2100000" />
+    <general name="phi1" joint="c1_luff" ctrllimited="true" ctrlrange="-51.32 28.68" forcelimited="true" forcerange="-2000000 2000000" gainprm="261799.387799" biastype="affine" biasprm="13435544.5819 -15000000 -2500000" />
+    <general name="l1" tendon="c1_cable" ctrllimited="true" ctrlrange="-14.56 4.44" forcelimited="true" forcerange="-120000 0" gainprm="300000" biastype="affine" biasprm="4668000 -300000 0" />
+    <general name="theta2" joint="c2_slew" ctrllimited="true" ctrlrange="-216.87 143.13" forcelimited="true" forcerange="-2000000 2000000" gainprm="174532.925199" biastype="affine" biasprm="6435028.9521 -10000000 -2100000" />
+    <general name="phi2" joint="c2_luff" ctrllimited="true" ctrlrange="-51.32 28.68" forcelimited="true" forcerange="-2000000 2000000" gainprm="261799.387799" biastype="affine" biasprm="13435544.5819 -15000000 -2500000" />
+    <general name="l2" tendon="c2_cable" ctrllimited="true" ctrlrange="-14.56 4.44" forcelimited="true" forcerange="-120000 0" gainprm="300000" biastype="affine" biasprm="4668000 -300000 0" />
+  </actuator>
+  <keyframe>
+    <key name="start" qpos="-0.64350289521 0.895702972123 0.64350289521 0.895702972123 20 29.9995097488 0.0529722166477 1 0 0 0" ctrl="0 0 0 0 0 0" />
+    <key name="goal" qpos="-2.00712863979 1.14406332468 2.00712863979 1.14406332468 20 16.5015745337 5.24645647111 1 0 0 0" ctrl="-78.13 14.23 -2.6 78.13 14.23 -2.6" />
+  </keyframe>
+  <!-- start and goal are poses. Loading goal does not animate a path. -->
+</mujoco>

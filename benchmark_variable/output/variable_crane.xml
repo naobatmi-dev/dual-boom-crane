@@ -1,0 +1,53 @@
+<mujoco model="Dual Boom Crane - variable length">
+  <option timestep="0.001" integrator="RK4" gravity="0 0 -9.8">
+    <flag energy="enable"/>
+  </option>
+  <worldbody>
+    
+      <body name="turntable1" pos="0.0 0 0">
+        <joint name="theta1" type="hinge" axis="0 0 1" damping="0.035"/>
+        <inertial pos="0 0 0" mass=".08" diaginertia="0.008 0.008 0.008"/>
+        <geom type="cylinder" size=".07 .025" mass="0" contype="0" conaffinity="0"/>
+        <body name="boom1">
+          <joint name="phi1" type="hinge" axis="1 0 0" damping="0.035"/>
+          <inertial pos="0 0.31 0" mass="0.5"
+                    diaginertia="0.01601666666666667 0.00022 0.01601666666666667"/>
+          <geom type="capsule" fromto="0 0 0 0 0.62 0" size=".014" rgba=".27 .57 .76 1"
+                mass="0" contype="0" conaffinity="0"/>
+          <site name="A1" pos="0 0.62 0" size=".007"/>
+        </body>
+      </body>
+      <body name="turntable2" pos="1.46 0 0">
+        <joint name="theta2" type="hinge" axis="0 0 1" damping="0.035"/>
+        <inertial pos="0 0 0" mass=".08" diaginertia="0.008 0.008 0.008"/>
+        <geom type="cylinder" size=".07 .025" mass="0" contype="0" conaffinity="0"/>
+        <body name="boom2">
+          <joint name="phi2" type="hinge" axis="1 0 0" damping="0.035"/>
+          <inertial pos="0 0.31 0" mass="0.5"
+                    diaginertia="0.01601666666666667 0.00022 0.01601666666666667"/>
+          <geom type="capsule" fromto="0 0 0 0 0.62 0" size=".014" rgba=".27 .57 .76 1"
+                mass="0" contype="0" conaffinity="0"/>
+          <site name="A2" pos="0 0.62 0" size=".007"/>
+        </body>
+      </body>
+    <body name="payload"><freejoint/>
+      <inertial pos="0 0 0" mass="0.5" diaginertia="0.002 0.015 0.015"/>
+      <geom type="box" size="0.22 .03 .025" mass="0" contype="0" conaffinity="0" rgba=".68 .55 .28 1"/>
+      <site name="B1" pos="-0.22 0 0.06" size=".009"/>
+      <site name="B2" pos="0.22 0 0.06" size=".009"/>
+    </body>
+    
+      <body name="winch1" pos="0 2 0">
+        <joint name="l1" type="slide" axis="1 0 0" damping="0.35"/>
+        <inertial pos="0 0 0" mass="0.16" diaginertia=".001 .001 .001"/>
+      </body>
+      <body name="winch2" pos="0 3 0">
+        <joint name="l2" type="slide" axis="1 0 0" damping="0.35"/>
+        <inertial pos="0 0 0" mass="0.16" diaginertia=".001 .001 .001"/>
+      </body>
+  </worldbody>
+  <tendon><spatial name="rope1" width=".004"><site site="A1"/><site site="B1"/></spatial><spatial name="rope2" width=".004"><site site="A2"/><site site="B2"/></spatial></tendon>
+  <actuator><motor joint="theta1"/><motor joint="phi1"/><motor joint="theta2"/><motor joint="phi2"/>
+    <motor joint="l1"/><motor joint="l2"/><motor tendon="rope1"/><motor tendon="rope2"/>
+  </actuator>
+</mujoco>

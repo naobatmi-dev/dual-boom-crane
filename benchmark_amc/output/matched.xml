@@ -1,0 +1,12 @@
+<mujoco model="AMC 2024 constrained linkage">
+      <option gravity="0 0 -9.8"/>
+      <worldbody><body name="moving_plane"><joint type="slide" axis="1 0 0"/><joint type="slide" axis="0 1 0"/><joint type="slide" axis="0 0 1"/>
+        <joint type="hinge" axis="0 0 1"/><inertial pos="0 0 0" mass="1e-9" diaginertia="1e-10 1e-10 1e-10"/>
+        <body name="left_rope"><joint type="hinge" axis="0 -1 0"/><inertial pos="0 0 0" mass="1e-9" diaginertia="1e-10 1e-10 1e-10"/>
+          <body name="payload" pos="0 0 -0.4">
+            <joint type="hinge" axis="0 -1 0"/><inertial pos="0.22 0 -0.06" mass="0.5" diaginertia="1e-9 1e-9 1e-9"/>
+            <site name="C1" size=".008"/><site name="C2" pos="0.44 0 0" size=".008"/>
+          </body>
+        </body>
+      </body></worldbody>
+    </mujoco>

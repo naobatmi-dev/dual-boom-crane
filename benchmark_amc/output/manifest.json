@@ -1,0 +1,10 @@
+{
+  "mujoco": "4.0.1",
+  "baseline_dt_s": 0.00025,
+  "source_hashes": {
+    "dual_crane_case_1.xml": "4f49f11e1081a78a1c1d0d23eb395aead972f23e41e923dcc8005592c151cf9e",
+    "dual_crane_case_2.xml": "527417a18c9e48e13ea9187d102ae379a620ff70f177928a8f3351570b575ba8",
+    "dual_crane_case_3.xml": "fbf4b20c22070514f222ae75df526d2b7d01c9b83a6ad1be1c652f9cbd11839c",
+    "view_dual_crane.py": "c1a37ecaa73ed6bbc770e5058204e6678a65736326ad2c1ebb980e62c863b060"
+  }
+}

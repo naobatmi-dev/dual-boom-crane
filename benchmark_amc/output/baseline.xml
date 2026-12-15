@@ -1,0 +1,20 @@
+<mujoco model="AMC 2024 lab-scale elastic baseline">
+      <option integrator="implicitfast" gravity="0 0 -9.8" timestep="0.00025"/>
+      <worldbody>
+        <geom type="plane" pos="0 0 -1" size="2 2 .03"/>
+        <body><joint type="slide" axis="1 0 0"/><joint type="slide" axis="0 1 0"/><joint type="slide" axis="0 0 1"/><inertial pos="0 0 0" mass="1e5" diaginertia="1 1 1"/>
+          <site name="B1" size=".008"/></body>
+        <body><joint type="slide" axis="1 0 0"/><joint type="slide" axis="0 1 0"/><joint type="slide" axis="0 0 1"/><inertial pos="0 0 0" mass="1e5" diaginertia="1 1 1"/>
+          <site name="B2" size=".008"/></body>
+        <body name="payload"><freejoint/>
+          <geom type="box" size="0.22 .02 .018" mass="0.5"/>
+          <site name="C1" pos="-0.22 0 0.06" size=".008"/>
+          <site name="C2" pos="0.22 0 0.06" size=".008"/>
+        </body>
+      </worldbody>
+      <tendon>
+        <spatial name="rope1"><site site="B1"/><site site="C1"/></spatial>
+        <spatial name="rope2"><site site="B2"/><site site="C2"/></spatial>
+      </tendon>
+      <actuator><general tendon="rope1" biastype="affine" gainprm="0" biasprm="120000.0 -300000 0" forcelimited="true" forcerange="-120000 0"/><general tendon="rope2" biastype="affine" gainprm="0" biasprm="120000.0 -300000 0" forcelimited="true" forcerange="-120000 0"/></actuator>
+    </mujoco>
